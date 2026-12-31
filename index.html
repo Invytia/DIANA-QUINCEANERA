@@ -167,6 +167,25 @@ section.glass.in::before{animation:sweep 2.6s ease .5s}
 .bubble b{font-family:'Cinzel',serif;font-size:clamp(20px,6.4vw,30px);font-weight:600;font-variant-numeric:tabular-nums}
 .bubble small{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mist)}
 
+/* Mensaje especial */
+.message{margin-bottom:6px}
+.message .lead{margin:10px auto}
+.message .lead.strong{color:var(--pearl);font-size:23px}
+
+/* Itinerario */
+.timeline{list-style:none;max-width:330px;margin:26px auto 0;text-align:left}
+.timeline li{position:relative;display:flex;align-items:center;gap:18px;padding:11px 0}
+.timeline li:not(:last-child)::after{content:'';position:absolute;left:30px;top:calc(50% + 31px);height:calc(100% - 62px);width:1px;background:var(--gold);opacity:.6}
+.timeline .dot{flex:0 0 62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--gold);background:rgba(169,195,166,.18);box-shadow:0 0 16px rgba(230,204,146,.3)}
+.timeline svg{width:36px;height:36px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.timeline b{display:block;font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:600;line-height:1.25}
+.timeline time{display:block;margin-top:3px;font-family:'Cinzel',serif;font-size:13px;letter-spacing:2px;color:var(--gold)}
+
+/* Color reservado y fecha límite */
+.swatch{width:74px;height:74px;margin:18px auto 6px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#dbe8d8,var(--sage) 45%,#8fac8c);border:2px solid var(--gold);box-shadow:0 0 22px rgba(169,195,166,.8)}
+.deadline{max-width:330px;margin:0 auto 20px;padding:14px 18px;border-radius:20px;border:1px solid var(--gold);background:rgba(230,204,146,.1)}
+.deadline strong{display:block;margin-top:4px;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600}
+
 /* Calendario */
 .cal{max-width:330px;margin:24px auto 0}
 .cal-month{font-family:'Cinzel',serif;font-size:19px;letter-spacing:5px;text-transform:uppercase;margin-bottom:18px}
@@ -369,6 +388,12 @@ footer{position:relative;padding-bottom:250px}
 
     <!-- FECHA Y CUENTA ATRÁS -->
     <section class="glass r">
+        <div class="message">
+            <p class="lead r" data-i="msg1"></p>
+            <p class="lead r" style="--d:.1s" data-i="msg2"></p>
+            <p class="lead strong r" style="--d:.2s" data-i="msg3"></p>
+        </div>
+        <div class="divider r"><svg><use href="#shell"/></svg></div>
         <div class="eyebrow r" data-i="honor"></div>
         <h3 class="title r zoom" style="--d:.15s;font-size:42px" data-i="date"></h3>
         <div class="divider r"><svg><use href="#shell"/></svg></div>
@@ -387,12 +412,12 @@ footer{position:relative;padding-bottom:250px}
     <!-- FAMILIA -->
     <section class="glass r">
         <div class="eyebrow r" data-i="parents"></div>
-        <div class="name r left" style="--d:.15s;margin-top:14px">Saúl Ramírez</div>
+        <div class="name r left" style="--d:.15s;margin-top:14px">Saul Ramirez</div>
         <div class="eyebrow r" style="--d:.25s">&amp;</div>
         <div class="name r right" style="--d:.35s">Carolina Chapilliquen</div>
         <div class="divider r"><svg><use href="#shell"/></svg></div>
         <div class="eyebrow r" data-i="godparents"></div>
-        <div class="name r zoom" style="--d:.2s;margin-top:12px">Leonardo Orochena <span data-i="and">y</span> Silvia Cabrera</div>
+        <div class="name r zoom" style="--d:.2s;margin-top:12px">Leonardo <span data-i="and">y</span> Silvia Orechana</div>
     </section>
 
     <div class="photo r left"><img src="assets/3.jpg" alt="Diana" loading="lazy"></div>
@@ -427,6 +452,38 @@ footer{position:relative;padding-bottom:250px}
             <iframe title="Mapa / Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3147.273126776992!2d-121.99955822396606!3d37.92404930354721!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085607395ef5653%3A0x88253a1a406c051c!2sThe%20Clubhouse%20at%20Boundary%20Oak!5e0!3m2!1ses-419!2smx!4v1798486274519!5m2!1ses-419!2smx" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
         <div class="btns r"><a class="btn" href="https://maps.app.goo.gl/TVoykDA42UqLd1eE7" target="_blank" rel="noopener" data-i="openMap"></a></div>
+    </section>
+
+    <!-- ITINERARIO -->
+    <section class="glass r">
+        <div class="eyebrow r" data-i="itinerary"></div>
+        <div class="script r" data-i="itineraryTitle"></div>
+        <ol class="timeline">
+            <li class="r left" style="--d:0.0s">
+                <span class="dot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3v9M20 6h8M14 22l10-10 10 10v22H14zM14 29l-9 5v10h9M34 29l9 5v10h-9M20 44v-9a4 4 0 0 1 8 0v9"/></svg></span>
+                <div><b data-i="it_ceremony"></b><time datetime="15:00">3:00 p.m.</time></div>
+            </li>
+            <li class="r left" style="--d:0.1s">
+                <span class="dot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 44V21a15 15 0 0 1 30 0v23M5 44h38M16 44V22a8 8 0 0 1 16 0v22M24 14v30M21 30h.1M27 30h.1"/></svg></span>
+                <div><b data-i="it_entrance"></b><time datetime="16:15">4:15 p.m.</time></div>
+            </li>
+            <li class="r left" style="--d:0.2s">
+                <span class="dot"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="11"/><circle cx="24" cy="25" r="6"/><path d="M5 6v11a3 3 0 0 0 6 0V6M8 6v36M42 42V6c-5 4-5 14 0 18"/></svg></span>
+                <div><b data-i="it_dinner"></b><time datetime="16:30">4:30 – 6:30 p.m.</time></div>
+            </li>
+            <li class="r left" style="--d:0.3s">
+                <span class="dot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 36V11l22-5v25M18 18l22-5"/><ellipse cx="12" cy="36" rx="6" ry="5"/><ellipse cx="34" cy="31" rx="6" ry="5"/></svg></span>
+                <div><b data-i="it_waltz"></b><time datetime="17:40">5:40 p.m.</time></div>
+            </li>
+            <li class="r left" style="--d:0.4s">
+                <span class="dot"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="15"/><path d="M24 3v9M9 27h30M12 19h24M12 35h24M24 12c-10 8-10 22 0 30M24 12c10 8 10 22 0 30"/></svg></span>
+                <div><b data-i="it_dance"></b><time datetime="19:00">7:00 p.m.</time></div>
+            </li>
+        </ol>
+        <div class="divider r"><svg><use href="#shell"/></svg></div>
+        <div class="eyebrow r" data-i="colorTag"></div>
+        <div class="swatch r zoom" aria-hidden="true"></div>
+        <p class="lead r" style="--d:.15s" data-i="colorText"></p>
     </section>
 
     <div class="photo r zoom"><img src="assets/5.jpg" alt="Diana" loading="lazy"></div>
@@ -485,6 +542,7 @@ footer{position:relative;padding-bottom:250px}
         <div class="eyebrow r">RSVP</div>
         <div class="script r" data-i="confirm"></div>
         <p class="lead r" style="--d:.1s" data-i="confirmText"></p>
+        <div class="deadline r"><span class="eyebrow" data-i="deadline"></span><strong id="deadline-date"></strong></div>
         <div class="field r"><input type="text" id="rsvp-name" class="input" data-ph="namePh" aria-label="Nombre / Name"></div>
         <div class="field r" style="--d:.1s">
             <select id="rsvp-status" class="input" aria-label="RSVP">
@@ -511,7 +569,7 @@ footer{position:relative;padding-bottom:250px}
         <p class="lead r" data-i="bye"></p>
         <div class="script r zoom" style="--d:.2s">Diana</div>
         <div class="divider r"><svg><use href="#shell"/></svg></div>
-        <div class="eyebrow r">20 · 02 · 2027</div>
+        <div class="eyebrow r">02 · 20 · 2027</div>
     <div class="seabed" aria-hidden="true">
             <svg viewBox="0 0 600 230" preserveAspectRatio="xMidYMax slice">
                 <g fill="none" stroke-linecap="round" stroke-width="9">
@@ -555,7 +613,7 @@ es:{
     quote:"Como una perla que esperó su momento, hoy mi sueño sale a la luz y quiero compartirlo contigo.",
     honor:"Será un honor contar con tu presencia el", date:"20 de Febrero 2027",
     countTitle:"Faltan", days:"Días", hours:"Horas", mins:"Min", secs:"Seg", today:"¡El gran día ha llegado!",
-    parents:"Con el amor de mis padres", godparents:"Y mis padrinos", and:"y",
+    parents:"Con el amor de mis padres", godparents:"Y mis padrinos de honor", and:"y",
     save:"Aparta la fecha", saveTitle:"Nuestro día", gcal:"Google Calendar", ics:"Calendario iPhone",
     where:"Misa y recepción", whereTitle:"Te espero en", blessing:"Padrinos de bendición", openMap:"Ver ubicación",
     gifts:"Regalos", giftsTitle:"Lluvia de sobres",
@@ -563,7 +621,7 @@ es:{
     music:"Música", playlist:"Nuestra playlist", playlistText:"Ayúdame a crear el ambiente perfecto agregando tus canciones favoritas para la pista de baile.", addSongs:"Agregar canciones",
     moments:"Momentos", gallery:"Galería en vivo", galleryText:"Captura la magia de esta celebración y comparte tus fotos y videos en nuestro álbum digital. Te sugerimos tener la app de Google Drive.", upload:"Subir mis fotos",
     access:"Acceso al evento", guest:"Invitado especial", passes:"Pases asignados", show:"Muestra esta pantalla al llegar",
-    confirm:"Confirma tu asistencia", confirmText:"Agradeceremos tu confirmación lo antes posible.", namePh:"Tu nombre y apellido",
+    confirm:"Confirma tu asistencia", confirmText:"Agradeceremos tu confirmación a tiempo.", namePh:"Tu nombre y apellido",
     attendQ:"¿Nos acompañarás?", yes:"Con gusto asistiré", no:"No me será posible asistir", howMany:"¿Cuántas personas asisten?", person:"persona", people:"personas", sendRsvp:"Confirmar por WhatsApp",
     messages:"Mensajes", wall:"Muro de los deseos", fromPh:"De parte de...", wishPh:"Deja un lindo mensaje para Diana...", sendWish:"Enviar mensaje",
     bye:"Gracias por ser parte de este sueño. ¡Te espero!",
@@ -571,14 +629,21 @@ es:{
     waYes:(n,g)=>`¡Hola! Soy ${n}. Confirmo con gusto mi asistencia a los XV años de Diana. Seremos ${g} persona(s) en total.`,
     waNo:n=>`¡Hola! Soy ${n}. Lamentablemente no me será posible asistir a los XV años de Diana. Agradezco mucho la invitación.`,
     waWish:(n,w)=>`Hola Diana, soy ${n}. Te envío este mensaje con mucho cariño:\n\n"${w}"`,
-    calTitle:"XV Años de Diana"
+    calTitle:"XV Años de Diana",
+    msg1:"Hace 15 años nació una hermosa niña, enviada por Dios para ser criada y formada como el más grande tesoro.",
+    msg2:"Hay momentos en la vida que imaginamos, soñamos y esperamos.",
+    msg3:"Uno de esos momentos ha llegado.",
+    itinerary:"Itinerario", itineraryTitle:"Así será mi día",
+    it_ceremony:"Ceremonia", it_entrance:"Entrada al salón", it_dinner:"Comida", it_waltz:"Vals", it_dance:"Baile",
+    colorTag:"Color reservado", colorText:"El verde sage está reservado para la quinceañera.",
+    deadline:"Confirma antes del", deadlineJan:"20 de enero de 2027", deadlineFeb:"5 de febrero de 2027"
 },
 en:{
     pageTitle:"Diana's Quinceañera", myXV:"My Quinceañera", theme:"A dream under the sea", tap:"Tap to dive in", descend:"Scroll to dive deeper",
     quote:"Like a pearl that waited for its moment, today my dream comes to light and I want to share it with you.",
     honor:"We would be honored by your presence on", date:"February 20, 2027",
     countTitle:"Counting down", days:"Days", hours:"Hours", mins:"Min", secs:"Sec", today:"The big day is here!",
-    parents:"With the love of my parents", godparents:"And my godparents", and:"and",
+    parents:"With the love of my parents", godparents:"And my godparents of honor", and:"and",
     save:"Save the date", saveTitle:"Our day", gcal:"Google Calendar", ics:"iPhone Calendar",
     where:"Mass & reception", whereTitle:"Join me at", blessing:"Blessing godparents", openMap:"Get directions",
     gifts:"Gifts", giftsTitle:"Money shower",
@@ -586,7 +651,7 @@ en:{
     music:"Music", playlist:"Our playlist", playlistText:"Help me set the perfect mood by adding your favorite songs for the dance floor.", addSongs:"Add songs",
     moments:"Moments", gallery:"Live gallery", galleryText:"Capture the magic of this celebration and share your photos and videos in our digital album. We suggest having the Google Drive app.", upload:"Upload my photos",
     access:"Event access", guest:"Special guest", passes:"Reserved seats", show:"Show this screen on arrival",
-    confirm:"Will you join us?", confirmText:"Please let us know as soon as possible.", namePh:"Your full name",
+    confirm:"Will you join us?", confirmText:"Please let us know in time.", namePh:"Your full name",
     attendQ:"Will you attend?", yes:"Joyfully accepts", no:"Regretfully declines", howMany:"How many guests?", person:"guest", people:"guests", sendRsvp:"RSVP on WhatsApp",
     messages:"Messages", wall:"Wishing wall", fromPh:"From...", wishPh:"Leave a sweet message for Diana...", sendWish:"Send message",
     bye:"Thank you for being part of this dream. See you there!",
@@ -594,7 +659,14 @@ en:{
     waYes:(n,g)=>`Hi! This is ${n}. I'm happy to confirm that I will attend Diana's Quinceañera. Total guests: ${g}.`,
     waNo:n=>`Hi! This is ${n}. Unfortunately I won't be able to attend Diana's Quinceañera. Thank you so much for the invitation.`,
     waWish:(n,w)=>`Hi Diana, this is ${n}. Sending you this message with love:\n\n"${w}"`,
-    calTitle:"Diana's Quinceañera"
+    calTitle:"Diana's Quinceañera",
+    msg1:"Fifteen years ago a beautiful girl was born, sent by God to be raised and nurtured as the greatest treasure.",
+    msg2:"There are moments in life that we imagine, dream of and wait for.",
+    msg3:"One of those moments has arrived.",
+    itinerary:"Schedule", itineraryTitle:"My big day",
+    it_ceremony:"Ceremony", it_entrance:"Reception entrance", it_dinner:"Dinner", it_waltz:"Waltz", it_dance:"Dancing",
+    colorTag:"Reserved color", colorText:"Sage green is reserved for the quinceañera.",
+    deadline:"Please RSVP by", deadlineJan:"January 20, 2027", deadlineFeb:"February 5, 2027"
 }};
 
 const $ = s => document.querySelector(s);
@@ -604,6 +676,12 @@ let lang = "es";
 try { lang = localStorage.getItem("xv-diana-lang") || lang; } catch(e){}
 if (T[params.get("lang")]) lang = params.get("lang");
 if (!T[lang]) lang = "es";
+
+/* ============ FECHA LÍMITE DE CONFIRMACIÓN ============
+   Normal:          index.html             -> 20 de enero
+   Con extensión:   index.html?limite=feb  -> 5 de febrero
+   Con pases:       index.html?p=4&limite=feb                */
+const deadlineKey = params.get("limite") === "feb" ? "deadlineFeb" : "deadlineJan";
 
 /* ============ PASES ============ */
 const guest = INVITADOS[params.get("id")];
@@ -666,6 +744,7 @@ function setLang(l){
         "&dates=" + stamp(EVENT_START) + "/" + stamp(EVENT_END) + "&location=" + encodeURIComponent(PLACE);
     drawCalendar();
     fillGuests();
+    $("#deadline-date").textContent = t[deadlineKey];
     try { localStorage.setItem("xv-diana-lang", l); } catch(e){}
 }
 $$(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));

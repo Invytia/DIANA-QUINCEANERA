@@ -181,10 +181,8 @@ section.glass.in::before{animation:sweep 2.6s ease .5s}
 .timeline b{display:block;font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:600;line-height:1.25}
 .timeline time{display:block;margin-top:3px;font-family:'Cinzel',serif;font-size:13px;letter-spacing:2px;color:var(--gold)}
 
-/* Color reservado y fecha límite */
+/* Color reservado */
 .swatch{width:74px;height:74px;margin:18px auto 6px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#dbe8d8,var(--sage) 45%,#8fac8c);border:2px solid var(--gold);box-shadow:0 0 22px rgba(169,195,166,.8)}
-.deadline{max-width:330px;margin:0 auto 20px;padding:14px 18px;border-radius:20px;border:1px solid var(--gold);background:rgba(230,204,146,.1)}
-.deadline strong{display:block;margin-top:4px;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600}
 
 /* Calendario */
 .cal{max-width:330px;margin:24px auto 0}
@@ -542,7 +540,6 @@ footer{position:relative;padding-bottom:250px}
         <div class="eyebrow r">RSVP</div>
         <div class="script r" data-i="confirm"></div>
         <p class="lead r" style="--d:.1s" data-i="confirmText"></p>
-        <div class="deadline r"><span class="eyebrow" data-i="deadline"></span><strong id="deadline-date"></strong></div>
         <div class="field r"><input type="text" id="rsvp-name" class="input" data-ph="namePh" aria-label="Nombre / Name"></div>
         <div class="field r" style="--d:.1s">
             <select id="rsvp-status" class="input" aria-label="RSVP">
@@ -635,8 +632,7 @@ es:{
     msg3:"Uno de esos momentos ha llegado.",
     itinerary:"Itinerario", itineraryTitle:"Así será mi día",
     it_ceremony:"Ceremonia", it_entrance:"Entrada al salón", it_dinner:"Comida", it_waltz:"Vals", it_dance:"Baile",
-    colorTag:"Color reservado", colorText:"El verde sage está reservado para la quinceañera.",
-    deadline:"Confirma antes del", deadlineJan:"20 de enero de 2027", deadlineFeb:"5 de febrero de 2027"
+    colorTag:"Color reservado", colorText:"El verde sage está reservado para la quinceañera."
 },
 en:{
     pageTitle:"Diana's Quinceañera", myXV:"My Quinceañera", theme:"A dream under the sea", tap:"Tap to dive in", descend:"Scroll to dive deeper",
@@ -665,8 +661,7 @@ en:{
     msg3:"One of those moments has arrived.",
     itinerary:"Schedule", itineraryTitle:"My big day",
     it_ceremony:"Ceremony", it_entrance:"Reception entrance", it_dinner:"Dinner", it_waltz:"Waltz", it_dance:"Dancing",
-    colorTag:"Reserved color", colorText:"Sage green is reserved for the quinceañera.",
-    deadline:"Please RSVP by", deadlineJan:"January 20, 2027", deadlineFeb:"February 5, 2027"
+    colorTag:"Reserved color", colorText:"Sage green is reserved for the quinceañera."
 }};
 
 const $ = s => document.querySelector(s);
@@ -676,12 +671,6 @@ let lang = "es";
 try { lang = localStorage.getItem("xv-diana-lang") || lang; } catch(e){}
 if (T[params.get("lang")]) lang = params.get("lang");
 if (!T[lang]) lang = "es";
-
-/* ============ FECHA LÍMITE DE CONFIRMACIÓN ============
-   Normal:          index.html             -> 20 de enero
-   Con extensión:   index.html?limite=feb  -> 5 de febrero
-   Con pases:       index.html?p=4&limite=feb                */
-const deadlineKey = params.get("limite") === "feb" ? "deadlineFeb" : "deadlineJan";
 
 /* ============ PASES ============ */
 const guest = INVITADOS[params.get("id")];
@@ -744,7 +733,6 @@ function setLang(l){
         "&dates=" + stamp(EVENT_START) + "/" + stamp(EVENT_END) + "&location=" + encodeURIComponent(PLACE);
     drawCalendar();
     fillGuests();
-    $("#deadline-date").textContent = t[deadlineKey];
     try { localStorage.setItem("xv-diana-lang", l); } catch(e){}
 }
 $$(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
